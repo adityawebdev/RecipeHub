@@ -1,0 +1,25 @@
+{% extends "recipes/base.html" %}
+{% block content %}
+<h2>All Recipes</h2>
+<form method="get" class="mb-3">
+  <input type="text" name="q" placeholder="Search by title or cuisine" class="form-control w-50 d-inline">
+  <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<div class="row">
+  {% for recipe in recipes %}
+  <div class="col-md-4 mb-3">
+    <div class="card">
+      {% if recipe.image %}
+      <img src="{{ recipe.image.url }}" class="card-img-top">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ recipe.title }}</h5>
+        <p class="card-text">{{ recipe.cuisine }}</p>
+        <a href="{% url 'recipe_detail' recipe.pk %}" class="btn btn-primary">View</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

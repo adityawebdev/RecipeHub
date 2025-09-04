@@ -1,0 +1,26 @@
+{% extends "recipes/base.html" %}
+{% block content %}
+<h2>{{ recipe.title }}</h2>
+<p>{{ recipe.cuisine }}</p>
+{% if recipe.image %}
+<img src="{{ recipe.image.url }}" class="img-fluid mb-3">
+{% endif %}
+<h4>Ingredients</h4>
+<p>{{ recipe.ingredients }}</p>
+<h4>Instructions</h4>
+<p>{{ recipe.instructions }}</p>
+
+<h4>Comments</h4>
+{% for comment in recipe.comments.all %}
+<p><strong>{{ comment.user.username }}:</strong> {{ comment.content }}</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+<h5>Add Comment</h5>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-primary">Comment</button>
+</form>
+{% endif %}
+{% endblock %}
